@@ -35,7 +35,7 @@ const myProjects = [
 		title: "Social Canvas",
 		desc: "A web and mobile AI content workspace for human-sounding social posts, fresh ideas, scheduling, calendars, streaks, and push reminders.",
 		img: "/assets/social-canvas.webp",
-		url: "https://social-canvas.netlify.app",
+		url: "https://socialcanvas.ajonyepaul.dev/",
 		category: ["product", "website", "app", "Personal"],
 		stack: ["Next.js", "React Native", "Expo", "Firebase", "AI"],
 	},
