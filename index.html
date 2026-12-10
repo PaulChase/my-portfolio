@@ -3,16 +3,16 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Ajonye Paul - Founder, Ajobaba Technologies</title>
+		<title>Ajonye Paul - Full Stack Software Engineer &amp; Founder</title>
 		<meta
 			name="description"
-			content="Ajonye Paul is a full stack engineer and founder of Ajobaba Technologies, a CAC-registered technology company delivering web, mobile, cloud and custom software solutions for businesses."
+			content="Ajonye Paul is a full stack software engineer and founder building production web, mobile, AI, payment, desktop and cloud products with React, Next.js, React Native and Laravel."
 		/>
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Ajonye Paul - Founder, Ajobaba Technologies" />
+		<meta property="og:title" content="Ajonye Paul - Full Stack Software Engineer &amp; Founder" />
 		<meta
 			property="og:description"
-			content="Web, mobile, cloud and custom software solutions for growing businesses."
+			content="Production web, mobile, AI, payment, desktop and cloud products from a full stack engineer with 5+ years of experience."
 		/>
 
 		<link rel="stylesheet" href="/dist/output.css" />
@@ -222,6 +222,73 @@
 			.neon-button:hover::before {
 				left: 100%;
 			}
+
+			section {
+				scroll-margin-top: 5rem;
+			}
+
+			/* Horizontally scrolling technology rail */
+			.tech-scroller {
+				max-width: 100%;
+				overflow-x: auto;
+				overflow-y: hidden;
+				scrollbar-width: none;
+				-webkit-overflow-scrolling: touch;
+				touch-action: pan-x;
+				mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+				-webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+			}
+
+			.tech-scroller::-webkit-scrollbar {
+				display: none;
+			}
+
+			.tech-track {
+				display: flex;
+				width: max-content;
+				gap: 1rem;
+				padding: 0.5rem 1.25rem 1rem;
+			}
+
+			.tech-track > .glass {
+				flex: 0 0 clamp(10.5rem, 19vw, 14rem);
+				scroll-snap-align: start;
+			}
+
+			.tech-track > .glass:hover > div:first-child {
+				transform: scale(1.08) rotate(4deg);
+			}
+
+			@media (max-width: 640px) {
+				.tech-scroller {
+					mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+					-webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+				}
+
+				.tech-track {
+					gap: 0.75rem;
+					padding-inline: 0.75rem;
+				}
+
+				.tech-track > .glass {
+					flex-basis: min(72vw, 12rem);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.animated-bg,
+				.gradient-text,
+				.particle,
+				.typing {
+					animation: none !important;
+				}
+
+				.fade-in {
+					opacity: 1;
+					transform: none;
+					transition: none;
+				}
+			}
 		</style>
 
 		<script src="./index.js"></script>
@@ -247,8 +314,9 @@
 					</a>
 
 					<!-- Desktop Menu -->
-					<div class="hidden lg:flex items-center space-x-8">
+					<div class="hidden lg:flex items-center space-x-6">
 						<a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300">About</a>
+						<a href="#experience" class="text-gray-300 hover:text-white transition-colors duration-300">Experience</a>
 						<a href="#company" class="text-gray-300 hover:text-white transition-colors duration-300">Company</a>
 						<a href="#services" class="text-gray-300 hover:text-white transition-colors duration-300">Services</a>
 						<a href="#projects" class="text-gray-300 hover:text-white transition-colors duration-300">Projects</a>
@@ -291,6 +359,12 @@
 						@click="mobileMenuOpen = false"
 						class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all"
 						>About</a
+					>
+					<a
+						href="#experience"
+						@click="mobileMenuOpen = false"
+						class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all"
+						>Experience</a
 					>
 					<a
 						href="#company"
@@ -368,11 +442,11 @@
 							Start a Project
 						</a>
 						<a
-							href="#services"
+							href="#projects"
 							class="relative inline-block px-8 py-4 glass border-2 border-purple-500/50 rounded-lg text-white font-semibold text-lg hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300 transform hover:scale-105"
 						>
 							<i class="fas fa-briefcase mr-2"></i>
-							Our Services
+							View My Work
 						</a>
 					</div>
 
@@ -411,7 +485,7 @@
 							<i class="fab fa-medium text-xl"></i>
 						</a>
 						<a
-							href="/assets/AJONYE-PAUL-CV-new.pdf"
+							href="/assets/resume.pdf"
 							target="_blank"
 							class="h-12 px-5 flex items-center justify-center rounded-full glass glass-hover text-sm font-medium"
 						>
@@ -451,20 +525,25 @@
 					<div class="grid md:grid-cols-5 gap-12 items-center">
 						<!-- Left: Photo -->
 						<div class="md:col-span-2">
-							<div class="relative max-w-sm mx-auto">
-								<div
-									class="absolute -inset-1 bg-gradient-to-br from-cyan-500 via-purple-600 to-pink-500 rounded-2xl opacity-60 blur"
-								></div>
-								<img
-									src="/assets/me.jpg"
-									alt="Ajonye Paul, Founder of Ajobaba Technologies"
-									class="relative w-full aspect-[4/5] object-cover rounded-2xl"
-								/>
-								<div
-									class="absolute bottom-4 left-4 right-4 rounded-xl px-4 py-3 bg-black/60 backdrop-blur-md border border-white/10"
-								>
-									<div class="font-semibold">Ajonye Paul</div>
-									<div class="text-sm text-gray-300">Founder &amp; Lead Engineer, Ajobaba Technologies</div>
+							<div class="relative max-w-sm mx-auto text-center">
+								<div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto">
+									<div
+										class="absolute -inset-3 rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 opacity-70 blur-lg"
+									></div>
+									<div class="absolute -inset-1 rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500"></div>
+									<div class="absolute inset-1 rounded-full bg-[#11111f]"></div>
+									<img
+										src="/assets/ajonye-paul.webp"
+										alt="Ajonye Paul seated at his software development workspace"
+										width="1400"
+										height="1400"
+										loading="lazy"
+										class="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] rounded-full object-cover object-center"
+									/>
+								</div>
+								<div class="relative -mt-5 mx-auto max-w-xs rounded-2xl px-5 py-4 bg-black/70 backdrop-blur-md border border-white/10 shadow-2xl">
+									<div class="font-semibold text-lg">Ajonye Paul</div>
+									<div class="text-sm text-gray-300 mt-1">Full Stack Engineer &middot; Founder</div>
 								</div>
 							</div>
 						</div>
@@ -523,6 +602,114 @@
 								>
 							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Experience Section -->
+		<section id="experience" class="relative py-20 px-4 z-10">
+			<div class="max-w-6xl mx-auto">
+				<div class="fade-in" x-intersect="$el.classList.add('visible')">
+					<div class="text-center mb-16">
+						<p class="text-sm uppercase tracking-widest text-cyan-400 font-semibold mb-3">Professional Journey</p>
+						<h2 class="text-4xl md:text-5xl font-bold gradient-text inline-block">Experience</h2>
+						<div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+						<p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+							Production experience across mobile products, enterprise platforms, AI workflows, payments, and cloud systems.
+						</p>
+					</div>
+
+					<div class="relative">
+						<div class="absolute left-3.5 md:left-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-cyan-500 via-purple-500 to-pink-500 md:-translate-x-1/2"></div>
+						<div class="space-y-8">
+							<article class="relative grid md:grid-cols-2 gap-8 md:gap-14 items-start">
+								<div class="hidden md:block text-right pt-6">
+									<p class="text-cyan-300 font-semibold">February 2024 &ndash; Present</p>
+									<p class="text-sm text-gray-500 mt-1">Mobile Engineering</p>
+								</div>
+								<div class="absolute left-0 md:left-1/2 top-7 w-7 h-7 rounded-full bg-[#11111f] border-4 border-cyan-400 md:-translate-x-1/2 shadow-lg shadow-cyan-500/30"></div>
+								<div class="ml-12 md:ml-0 glass rounded-2xl p-6 md:p-8">
+									<p class="md:hidden text-cyan-300 text-sm font-semibold mb-2">February 2024 &ndash; Present</p>
+									<h3 class="text-2xl font-bold">Mobile App Developer</h3>
+									<p class="text-purple-300 font-medium mt-1">Webforx Technologies</p>
+									<ul class="mt-5 space-y-3 text-gray-300 leading-relaxed">
+										<li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1.5"></i><span>Ship and maintain EduSuc Connect, covering real-time chat, events, voting, member finance, donations, notifications, and multi-provider payments.</span></li>
+										<li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1.5"></i><span>Built streaming AI assistance and expanded ApexPredict with personalization, bankroll tools, notification routing, and Jest coverage.</span></li>
+									</ul>
+									<div class="flex flex-wrap gap-2 mt-5 text-xs text-gray-300">
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">React Native</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Expo</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Firebase</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Payments</span>
+									</div>
+								</div>
+							</article>
+
+							<article class="relative grid md:grid-cols-2 gap-8 md:gap-14 items-start">
+								<div class="ml-12 md:ml-0 md:order-1 glass rounded-2xl p-6 md:p-8">
+									<p class="md:hidden text-purple-300 text-sm font-semibold mb-2">March 2022 &ndash; Present</p>
+									<h3 class="text-2xl font-bold">Full Stack Web Developer</h3>
+									<p class="text-purple-300 font-medium mt-1">BridgeGap Consults Limited</p>
+									<ul class="mt-5 space-y-3 text-gray-300 leading-relaxed">
+										<li class="flex gap-3"><i class="fas fa-check text-purple-400 mt-1.5"></i><span>Build HR56 workflows for recruitment, payroll, leave, benefits, compliance, employee records, reporting, and permission-aware documents.</span></li>
+										<li class="flex gap-3"><i class="fas fa-check text-purple-400 mt-1.5"></i><span>Delivered Control56 asset approvals and improved Folucare with validated work history, queued notifications, and automated security checks.</span></li>
+									</ul>
+									<div class="flex flex-wrap gap-2 mt-5 text-xs text-gray-300">
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Laravel</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Livewire</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">React</span>
+										<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">MySQL</span>
+									</div>
+								</div>
+								<div class="absolute left-0 md:left-1/2 top-7 w-7 h-7 rounded-full bg-[#11111f] border-4 border-purple-400 md:-translate-x-1/2 shadow-lg shadow-purple-500/30"></div>
+								<div class="hidden md:block md:order-2 pt-6">
+									<p class="text-purple-300 font-semibold">March 2022 &ndash; Present</p>
+									<p class="text-sm text-gray-500 mt-1">Enterprise Web Platforms</p>
+								</div>
+							</article>
+
+							<article class="relative grid md:grid-cols-2 gap-8 md:gap-14 items-start">
+								<div class="hidden md:block text-right pt-6">
+									<p class="text-pink-300 font-semibold">June 2023 &ndash; July 2024</p>
+									<p class="text-sm text-gray-500 mt-1">AI &amp; Healthcare</p>
+								</div>
+								<div class="absolute left-0 md:left-1/2 top-7 w-7 h-7 rounded-full bg-[#11111f] border-4 border-pink-400 md:-translate-x-1/2 shadow-lg shadow-pink-500/30"></div>
+								<div class="ml-12 md:ml-0 glass rounded-2xl p-6 md:p-8">
+									<p class="md:hidden text-pink-300 text-sm font-semibold mb-2">June 2023 &ndash; July 2024</p>
+									<h3 class="text-2xl font-bold">Software Engineer Intern</h3>
+									<p class="text-purple-300 font-medium mt-1">Microsoft Africa Development Center Student League</p>
+									<p class="mt-5 text-gray-300 leading-relaxed">Collaborated on Medlink, an AI-assisted healthcare application that routes users toward relevant specialists based on reported symptoms.</p>
+								</div>
+							</article>
+
+							<article class="relative grid md:grid-cols-2 gap-8 md:gap-14 items-start">
+								<div class="ml-12 md:ml-0 md:order-1 glass rounded-2xl p-6 md:p-8">
+									<p class="md:hidden text-emerald-300 text-sm font-semibold mb-2">November 2022 &ndash; July 2023</p>
+									<h3 class="text-2xl font-bold">Frontend Web Developer</h3>
+									<p class="text-purple-300 font-medium mt-1">Spotmate</p>
+									<p class="mt-5 text-gray-300 leading-relaxed">Translated Figma designs into responsive Next.js social feeds with infinite scrolling, media uploads, and polished interactive states.</p>
+								</div>
+								<div class="absolute left-0 md:left-1/2 top-7 w-7 h-7 rounded-full bg-[#11111f] border-4 border-emerald-400 md:-translate-x-1/2 shadow-lg shadow-emerald-500/30"></div>
+								<div class="hidden md:block md:order-2 pt-6">
+									<p class="text-emerald-300 font-semibold">November 2022 &ndash; July 2023</p>
+									<p class="text-sm text-gray-500 mt-1">Frontend Engineering</p>
+								</div>
+							</article>
+						</div>
+					</div>
+
+					<div class="mt-10 glass rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+						<div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+							<i class="fas fa-chalkboard-user text-xl"></i>
+						</div>
+						<div class="flex-1">
+							<h3 class="text-xl font-bold">Teaching &amp; Community</h3>
+							<p class="text-gray-400 mt-2 leading-relaxed">Mentored approximately 30 learners in web development across three cohorts and supported community health and awareness campaigns reaching an estimated 500&ndash;1,000 people.</p>
+						</div>
+						<a href="/assets/resume.pdf" target="_blank" class="inline-flex min-h-11 items-center justify-center px-5 py-3 rounded-lg glass border border-white/20 hover:border-purple-400 transition-colors font-medium">
+							View full resume <i class="fas fa-arrow-up-right-from-square ml-2 text-sm"></i>
+						</a>
 					</div>
 				</div>
 			</div>
@@ -903,9 +1090,17 @@
 						<p class="text-sm uppercase tracking-widest text-cyan-400 font-semibold mb-3">Tools of the Trade</p>
 						<h2 class="text-4xl md:text-5xl font-bold gradient-text inline-block">Technologies We Use</h2>
 						<div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+						<p class="text-gray-400 mt-5 max-w-2xl mx-auto">A practical stack for building reliable web, mobile, desktop, and cloud products.</p>
 					</div>
 
-					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+					<div
+						class="tech-scroller"
+						data-tech-scroller
+						role="region"
+						aria-label="Technology stack. Swipe horizontally to explore."
+						tabindex="0"
+					>
+						<div class="tech-track" data-tech-track>
 						<!-- Skill items with animation -->
 						<div
 							class="glass glass-hover rounded-xl p-6 text-center group"
@@ -1101,6 +1296,7 @@
 							</div>
 							<h4 class="font-medium text-sm group-hover:text-sky-400 transition-colors">Cloud (AWS)</h4>
 						</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -1136,24 +1332,31 @@
 						</button>
 						<button
 							class="px-6 py-3 rounded-lg font-medium transition-all duration-300"
-							:class="filter === 'website' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
-							@click="filter = 'website'"
+							:class="filter === 'product' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
+							@click="filter = 'product'"
 						>
-							<i class="fas fa-globe mr-2"></i>Web Apps
+							<i class="fas fa-cube mr-2"></i>Products
+						</button>
+						<button
+							class="px-6 py-3 rounded-lg font-medium transition-all duration-300"
+							:class="filter === 'system' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
+							@click="filter = 'system'"
+						>
+							<i class="fas fa-gears mr-2"></i>Systems
 						</button>
 						<button
 							class="px-6 py-3 rounded-lg font-medium transition-all duration-300"
 							:class="filter === 'app' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
 							@click="filter = 'app'"
 						>
-							<i class="fas fa-mobile-alt mr-2"></i>Mobile Apps
+							<i class="fas fa-mobile-screen-button mr-2"></i>Mobile
 						</button>
 						<button
 							class="px-6 py-3 rounded-lg font-medium transition-all duration-300"
-							:class="filter === 'Personal' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
-							@click="filter = 'Personal'"
+							:class="filter === 'Company' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg shadow-purple-500/50' : 'glass text-gray-300 hover:text-white'"
+							@click="filter = 'Company'"
 						>
-							<i class="fas fa-user mr-2"></i>Personal
+							<i class="fas fa-building mr-2"></i>Client Work
 						</button>
 					</div>
 
@@ -1169,6 +1372,10 @@
 									<img
 										:src="project.img"
 										:alt="project.title"
+										loading="lazy"
+										decoding="async"
+										width="1200"
+										height="900"
 										@load="imageLoaded = true"
 										class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
 										:class="imageLoaded ? 'opacity-100' : 'opacity-0'"
@@ -1180,11 +1387,18 @@
 									<!-- Category Badge -->
 									<div class="absolute top-4 right-4">
 										<span
-											x-show="project.category.includes('Personal')"
+											x-show="project.category.includes('product') && !project.category.includes('system')"
 											x-cloak
 											class="px-3 py-1 bg-cyan-500/90 backdrop-blur-sm rounded-full text-xs font-medium"
 										>
-											Personal
+											Product
+										</span>
+										<span
+											x-show="project.category.includes('system')"
+											x-cloak
+											class="px-3 py-1 bg-pink-500/90 backdrop-blur-sm rounded-full text-xs font-medium"
+										>
+											System
 										</span>
 										<span
 											x-show="project.category.includes('Company')"
@@ -1226,6 +1440,7 @@
 											:href="project.url"
 											x-cloak
 											target="_blank"
+											rel="noopener noreferrer"
 											class="flex-1 px-4 py-2 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-lg text-center text-sm font-medium hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105"
 										>
 											<i class="fas fa-external-link-alt mr-2"></i>View
@@ -1235,10 +1450,17 @@
 											:href="project.code"
 											x-cloak
 											target="_blank"
+											rel="noopener noreferrer"
 											class="flex-1 px-4 py-2 glass border border-white/20 rounded-lg text-center text-sm font-medium hover:border-purple-500/50 transition-all duration-300"
 										>
 											<i class="fas fa-code mr-2"></i>Code
 										</a>
+										<span
+											x-show="project.availability"
+											x-text="project.availability"
+											x-cloak
+											class="flex-1 px-4 py-2 glass border border-white/10 rounded-lg text-center text-sm text-gray-400"
+										></span>
 									</div>
 								</div>
 							</div>
@@ -1468,6 +1690,7 @@
 						<h4 class="font-semibold mb-4">Company</h4>
 						<ul class="space-y-2 text-sm text-gray-400">
 							<li><a href="#about" class="hover:text-white transition-colors">About the Founder</a></li>
+							<li><a href="#experience" class="hover:text-white transition-colors">Experience</a></li>
 							<li><a href="#company" class="hover:text-white transition-colors">Ajobaba Technologies</a></li>
 							<li><a href="#projects" class="hover:text-white transition-colors">Selected Work</a></li>
 							<li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
@@ -1514,11 +1737,8 @@
 		</footer>
 
 		<!-- Alpine.js Scripts -->
-		<script>
-			document.addEventListener("alpine:init", () => {
-				Alpine.plugin(window.AlpineIntersect);
-			});
-			document.addEventListener("alpine:init", () => {
+			<script>
+				document.addEventListener("alpine:init", () => {
 				// Main app data
 				Alpine.data("app", () => ({
 					typedText: "",
@@ -1533,6 +1753,9 @@
 
 						// Initialize typing effect
 						this.typeRole();
+
+						// Initialize the swipeable, auto-scrolling technology rail
+						this.initTechScroller();
 
 						// Initialize scroll animations
 						this.initScrollAnimations();
@@ -1587,6 +1810,66 @@
 
 						const typeSpeed = this.isDeleting ? 50 : 100;
 						setTimeout(() => this.typeRole(), typeSpeed);
+					},
+
+					initTechScroller() {
+						const scroller = document.querySelector("[data-tech-scroller]");
+						const track = document.querySelector("[data-tech-track]");
+						if (!scroller || !track || track.dataset.cloned === "true") return;
+
+						Array.from(track.children).forEach((item) => {
+							const clone = item.cloneNode(true);
+							clone.setAttribute("aria-hidden", "true");
+							clone.querySelectorAll("img").forEach((image) => image.setAttribute("alt", ""));
+							track.appendChild(clone);
+						});
+						track.dataset.cloned = "true";
+
+						const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+						let hovering = false;
+						let interacting = false;
+						let focused = false;
+						let resumeTimer;
+						let lastFrame = performance.now();
+
+						const resumeAfterInteraction = () => {
+							window.clearTimeout(resumeTimer);
+							resumeTimer = window.setTimeout(() => {
+								interacting = false;
+							}, 1200);
+						};
+
+						scroller.addEventListener("mouseenter", () => {
+							hovering = true;
+						});
+						scroller.addEventListener("mouseleave", () => {
+							hovering = false;
+						});
+						scroller.addEventListener("pointerdown", () => {
+							interacting = true;
+							window.clearTimeout(resumeTimer);
+						});
+						scroller.addEventListener("pointerup", resumeAfterInteraction);
+						scroller.addEventListener("pointercancel", resumeAfterInteraction);
+						scroller.addEventListener("focusin", () => {
+							focused = true;
+						});
+						scroller.addEventListener("focusout", () => {
+							focused = false;
+						});
+
+						const animate = (now) => {
+							const elapsed = Math.min(now - lastFrame, 50);
+							lastFrame = now;
+							if (!reduceMotion && !hovering && !interacting && !focused && !document.hidden) {
+								scroller.scrollLeft += elapsed * 0.032;
+								const midpoint = track.scrollWidth / 2;
+								if (scroller.scrollLeft >= midpoint) scroller.scrollLeft -= midpoint;
+							}
+							window.requestAnimationFrame(animate);
+						};
+
+						window.requestAnimationFrame(animate);
 					},
 
 					initScrollAnimations() {
