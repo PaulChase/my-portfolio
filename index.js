@@ -11,7 +11,7 @@ const myProjects = [
 		title: "JobApplyGuru",
 		desc: "An AI job-application workspace for extracting and tailoring resumes, scoring keyword matches, and generating editable cover letters and application answers.",
 		img: "/assets/jobapplyguru.webp",
-		url: "https://jobapplyguru.com",
+		url: "https://jobai.ajonyepaul.dev/",
 		category: ["product", "website", "Personal"],
 		stack: ["Next.js", "TypeScript", "Firebase", "OpenAI", "Paystack"],
 	},
